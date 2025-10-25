@@ -22,9 +22,6 @@ env/
 # IDE/editor
 .vscode/
 
-# Results and large outputs (often regenerated)
-Results/
-
 # Report intermediate files
 report/*.aux
 report/*.log
