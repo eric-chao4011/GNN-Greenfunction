@@ -1,0 +1,42 @@
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Byte-compiled / optimized / DLL files
+*.so
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE/editor
+.vscode/
+
+# Results and large outputs (often regenerated)
+Results/
+
+# Report intermediate files
+report/*.aux
+report/*.log
+report/*.out
+report/*.synctex.gz
+report/*.toc
+
+# Python cache
+*.pyc
+
+# Local env files
+.env
+
+# Pickles and other potentially large binary data
+*.pkl

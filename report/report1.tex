@@ -1,0 +1,245 @@
+\documentclass[aspectratio=169]{beamer}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{graphicx}
+\usepackage{xcolor}
+
+% ====================
+% Theme customization
+% ====================
+\usetheme{default}
+\usecolortheme{dolphin}
+
+% Remove navigation symbols
+\setbeamertemplate{navigation symbols}{}
+
+% Custom colors
+\definecolor{myblue}{RGB}{65,105,225}
+\definecolor{lightblue}{RGB}{230,240,255}
+
+% ====================
+% Document begins
+% ====================
+\begin{document}
+
+\begin{frame}
+\frametitle{}
+  Original problem: \[ -\frac{d}{ds}G(x,s)=\delta(s-x), \quad G(x,1)=0 \]
+  Set $x=0$: \[ -\frac{d}{ds}G(0,s)=\delta(s-0), \quad G(0,1)=0 \]
+  \begin{columns}[b, totalwidth=\textwidth]
+    \column{0.49\textwidth}
+      The following are the description that the script requires our inputs.
+      \begin{enumerate}
+        \item $f$: function handle for RHS data f
+        \item $u$: function handle for evaluating exact solution on boundary and for L2 errors (when closed form available)
+        \item $Du$: function handle for gradient of exact solution on boundary
+      \end{enumerate}
+      
+    \column{0.49\textwidth}
+      The following are the inputs we given.
+      \begin{enumerate}
+        \item $f(s)=\begin{cases}
+              1 \quad \text{if} \quad s=0 \\
+              0 \quad \text{otherwise}
+              \end{cases}$
+        \item $u(s)=\begin{cases}
+              1 \quad \text{if} \quad s\leq0 \\
+              0 \quad \text{otherwise}
+              \end{cases}$
+        \item $Du(s)=(0,-f(s))$
+      \end{enumerate}
+      \vfill
+  \end{columns}
+
+\end{frame}
+%====================================================================
+\begin{frame}{Results Overview 1}
+  \centering
+  % 上方：參數 + 2 張圖 水平排列
+  \begin{minipage}{0.32\textwidth}
+    \raggedright
+    {\small
+      \textbf{Parameters:}\\
+      \text{MAX\_Epoch}: 2000\\
+      \text{MAX\_REFS}: 7\\
+      \text{INIT\_NEURONS}: 40\\
+      \text{boundarPen1}: 1E+8
+    }
+  \end{minipage}\hfill
+  \begin{minipage}{0.32\textwidth}
+    \centering
+    \includegraphics[height=0.3\textheight]{../GreenFunc1D_6/epoch_error_7.png}\\
+    {\small Epoch Loss vs. Training Epoch}
+  \end{minipage}\hfill
+  \begin{minipage}{0.32\textwidth}
+    \centering
+    \includegraphics[height=0.3\textheight]{../GreenFunc1D_6/GNN_error_7.png}\\
+    {\small Error vs. Number of Basis Functions}
+  \end{minipage}
+
+  \vspace{0.5cm}
+
+  % 下方：4 張結果圖 水平並排
+  \begin{minipage}{0.24\textwidth}
+    \centering
+    \includegraphics[height=0.3\textheight]{../GreenFunc1D_6/solution_0.png}\\
+    {\small 1 basis function}
+  \end{minipage}\hfill
+  \begin{minipage}{0.24\textwidth}
+    \centering
+    \includegraphics[height=0.3\textheight]{../GreenFunc1D_6/solution_2.png}\\
+    {\small 3 basis functions}
+  \end{minipage}\hfill
+  \begin{minipage}{0.24\textwidth}
+    \centering
+    \includegraphics[height=0.3\textheight]{../GreenFunc1D_6/solution_4.png}\\
+    {\small 5 basis functions}
+  \end{minipage}\hfill
+  \begin{minipage}{0.24\textwidth}
+    \centering
+    \includegraphics[height=0.3\textheight]{../GreenFunc1D_6/solution_6.png}\\
+    {\small 7 basis functions}
+  \end{minipage}
+
+\end{frame}
+%====================================================================
+\begin{frame}{Results Overview 2}
+  \centering
+  % 上方：參數 + 2 張圖 水平排列
+  \begin{minipage}{0.32\textwidth}
+    \raggedright
+    {\small
+      \textbf{Parameters:}\\
+      \text{MAX\_Epoch}: 2000\\
+      \text{MAX\_REFS}: 7\\
+      \text{INIT\_NEURONS}: 40\\
+      \text{boundarPen1}: 1E+4
+    }
+  \end{minipage}\hfill
+  \begin{minipage}{0.32\textwidth}
+    \centering
+    \includegraphics[height=0.3\textheight]{../GreenFunc1D_4/epoch_error_7.png}\\
+    {\small Epoch Loss vs. Training Epoch}
+  \end{minipage}\hfill
+  \begin{minipage}{0.32\textwidth}
+    \centering
+    \includegraphics[height=0.3\textheight]{../GreenFunc1D_4/GNN_error_7.png}\\
+    {\small Error vs. Number of Basis Functions}
+  \end{minipage}
+
+  \vspace{0.5cm}
+
+  % 下方：4 張結果圖 水平並排
+  \begin{minipage}{0.24\textwidth}
+    \centering
+    \includegraphics[height=0.3\textheight]{../GreenFunc1D_4/solution_0.png}\\
+    {\small 1 basis function}
+  \end{minipage}\hfill
+  \begin{minipage}{0.24\textwidth}
+    \centering
+    \includegraphics[height=0.3\textheight]{../GreenFunc1D_4/solution_2.png}\\
+    {\small 3 basis functions}
+  \end{minipage}\hfill
+  \begin{minipage}{0.24\textwidth}
+    \centering
+    \includegraphics[height=0.3\textheight]{../GreenFunc1D_4/solution_4.png}\\
+    {\small 5 basis functions}
+  \end{minipage}\hfill
+  \begin{minipage}{0.24\textwidth}
+    \centering
+    \includegraphics[height=0.3\textheight]{../GreenFunc1D_4/solution_6.png}\\
+    {\small 7 basis functions}
+  \end{minipage}
+
+\end{frame}
+%====================================================================
+\begin{frame}{Results Overview 3}
+  \centering
+  % 上方：參數 + 2 張圖 水平排列
+  \begin{minipage}{0.32\textwidth}
+    \raggedright
+    {\small
+      \textbf{Parameters:}\\
+      \text{MAX\_Epoch}: 2000\\
+      \text{MAX\_REFS}: 7\\
+      \text{INIT\_NEURONS}: 50\\
+      \text{boundarPen1}: 1E+8
+    }
+  \end{minipage}\hfill
+  \begin{minipage}{0.32\textwidth}
+    \centering
+    \includegraphics[height=0.3\textheight]{../GreenFunc1D_1/epoch_error_7.png}\\
+    {\small Epoch Loss vs. Training Epoch}
+  \end{minipage}\hfill
+  \begin{minipage}{0.32\textwidth}
+    \centering
+    \includegraphics[height=0.3\textheight]{../GreenFunc1D_1/GNN_error_7.png}\\
+    {\small Error vs. Number of Basis Functions}
+  \end{minipage}
+
+  \vspace{0.5cm}
+
+  % 下方：4 張結果圖 水平並排
+  \begin{minipage}{0.24\textwidth}
+    \centering
+    \includegraphics[height=0.3\textheight]{../GreenFunc1D_1/solution_0.png}\\
+    {\small 1 basis function}
+  \end{minipage}\hfill
+  \begin{minipage}{0.24\textwidth}
+    \centering
+    \includegraphics[height=0.3\textheight]{../GreenFunc1D_1/solution_2.png}\\
+    {\small 3 basis functions}
+  \end{minipage}\hfill
+  \begin{minipage}{0.24\textwidth}
+    \centering
+    \includegraphics[height=0.3\textheight]{../GreenFunc1D_1/solution_4.png}\\
+    {\small 5 basis functions}
+  \end{minipage}\hfill
+  \begin{minipage}{0.24\textwidth}
+    \centering
+    \includegraphics[height=0.3\textheight]{../GreenFunc1D_1/solution_6.png}\\
+    {\small 7 basis functions}
+  \end{minipage}
+
+\end{frame}
+%====================================================================
+
+% \begin{frame}
+% Evaluates the loss function which is given by
+
+%         $Loss[v] = -|<r(u0), v>| / a(v,v)^{1/2}.$
+
+% The minimum of the loss function (when v is taken over the infinite-dimensional space X) is
+% the error u-u0. The minimizer $φ$ of the loss is used as a basis function for a finite-dimensional
+% subspace $S_i := span{u0, φ1, ..., φn}$. The basis functions are corrections to the initial coarse 
+% approximation u0.
+
+% \begin{align*}
+% \text{(1) Energy norm:} \quad 
+% \|\phi\|_a &= \sqrt{a(\phi, \phi)} \\[4pt]
+% &= \sqrt{
+%     \sum_i w_i \, (\omega \, \phi_x)^2
+%     + \beta \sum_j w_j^{(b)} \, (\omega_b \, \phi_b)^2
+% }
+% \\[10pt]
+% \text{(2) Bilinear form:} \quad 
+% a(u_0, \phi) &= 
+% \sum_i w_i \, (\omega \, u_{0,x})(\omega \, \phi_x)
+% + \beta \sum_j w_j^{(b)} \, (\omega_b \, u_{0,b})(\omega_b \, \phi_b)
+% \\[10pt]
+% \text{(3) Linear functional:} \quad 
+% L(\phi) &= 
+% \sum_i w_i \, (\omega \, f)(\omega \, (-\phi_x))
+% + \beta \sum_j w_j^{(b)} \, (\omega_b \, u_b^{\text{exact}})(\omega_b \, \phi_b)
+% \\[10pt]
+% \text{(4) Residual:} \quad 
+% r &= L(\phi) - a(u_0, \phi)
+% \\[10pt]
+% \text{(5) Loss:} \quad 
+% \mathcal{L} &= - \left| \frac{r}{\|\phi\|_a} \right|
+% \end{align*}
+
+% \end{frame}
+
+
+
+\end{document}
